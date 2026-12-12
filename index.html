@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лицо Города — Промышленный альпинизм в Москве</title>
+    <meta name="description" content="Профессиональные услуги промышленного альпинизма в Москве: мойка окон и фасадов, ремонт, герметизация швов, уборка снега, монтаж рекламы. Безопасно, качественно, с гарантией.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --secondary: #ff6b00;
+            --dark: #1a1a2e;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #333;
+        }
+        .navbar {
+            background: rgba(26, 26, 46, 0.95) !important;
+            backdrop-filter: blur(10px);
+        }
+        .navbar-brand img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('images/hero.jpg') center/cover no-repeat;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        .btn-primary {
+            background: var(--secondary);
+            border: none;
+            padding: 12px 32px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .btn-primary:hover {
+            background: #e55a00;
+        }
+        .btn-outline-light:hover {
+            background: white;
+            color: #000;
+        }
+        .section-title {
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+        }
+        .service-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .service-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .advantage-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        .gallery-img {
+            border-radius: 12px;
+            transition: transform 0.3s;
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+        footer {
+            background: var(--dark);
+            color: #ccc;
+        }
+        .contact-form {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        /* Chat widget */
+        #chat-button {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 60px;
+            height: 60px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255,107,0,0.4);
+            z-index: 9999;
+            transition: transform 0.2s;
+        }
+        #chat-button:hover { transform: scale(1.1); }
+        #chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            width: 340px;
+            height: 460px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        #chat-window.open { display: flex; }
+        .chat-header {
+            background: var(--dark);
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-messages {
+            flex: 1;
+            padding: 12px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .msg {
+            max-width: 80%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+        .msg.operator {
+            background: #e9ecef;
+            align-self: flex-start;
+        }
+        .msg.user {
+            background: var(--secondary);
+            color: white;
+            align-self: flex-end;
+        }
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #ddd;
+        }
+        .chat-input input {
+            flex: 1;
+            border: none;
+            padding: 12px;
+            outline: none;
+        }
+        .chat-input button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 16px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            #chat-window { width: 90vw; right: 5vw; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#home">
+                <img src="images/logo.jpg" alt="Лицо Города">
+                <span class="fw-bold">Лицо Города</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#services">Услуги</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">О нас</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Работы</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacts">Контакты</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-primary text-white ms-2 px-3" href="#contacts">Заказать</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container text-center text-md-start">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="mb-4">Промышленный альпинизм<br>в Москве</h1>
+                    <p class="lead mb-4">Мойка фасадов, ремонт, герметизация, уборка снега и монтаж рекламы. Работаем быстро, безопасно и с гарантией качества.</p>
+                    <a href="#contacts" class="btn btn-primary btn-lg me-3">Рассчитать стоимость</a>
+                    <a href="#services" class="btn btn-outline-light btn-lg">Наши услуги</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Наши услуги</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card shadow-sm">
+                        <img src="images/hero.jpg" class="card-img-top" alt="Мойка окон">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-window-maximize text-primary me-2"></i>Мойка окон и фасадов</h5>
+                            <p class="card-text">Профессиональная мойка остекления и фасадов любой сложности. Чистые окна и стены без лесов и подъёмников.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card shadow-sm">
+                        <img src="images/painting.jpg" class="card-img-top" alt="Покраска">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-paint-roller text-primary me-2"></i>Ремонт и покраска фасадов</h5>
+                            <p class="card-text">Ремонт штукатурки, покраска, восстановление фасадов. Работаем на любой высоте с соблюдением технологий.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card shadow-sm">
+                        <img src="images/banner.jpg" class="card-img-top" alt="Герметизация">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-shield-alt text-primary me-2"></i>Герметизация швов</h5>
+                            <p class="card-text">Герметизация межпанельных швов, устранение протечек. Технология «Тёплый шов» и современные материалы.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card shadow-sm">
+                        <img src="images/snow.jpg" class="card-img-top" alt="Уборка снега">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-snowflake text-primary me-2"></i>Уборка снега и льда</h5>
+                            <p class="card-text">Безопасная очистка крыш от снега, наледи и сосулек. Предотвращаем обрушения и повреждения.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card shadow-sm">
+                        <img src="images/banner.jpg" class="card-img-top" alt="Монтаж рекламы">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-ad text-primary me-2"></i>Монтаж рекламы и баннеров</h5>
+                            <p class="card-text">Установка и демонтаж рекламных конструкций, баннеров, вывесок на высоте. Точно и аккуратно.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card shadow-sm">
+                        <img src="images/painting.jpg" class="card-img-top" alt="Другие работы">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-tools text-primary me-2"></i>Другие высотные работы</h5>
+                            <p class="card-text">Подъём грузов, монтаж оборудования, антикоррозийная обработка, любые работы на высоте.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Advantages -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h2 class="section-title">Почему выбирают нас</h2>
+                    <p class="lead">«Лицо Города» — команда сертифицированных промышленных альпинистов. Мы делаем здания чистыми, безопасными и привлекательными.</p>
+                    <ul class="list-unstyled mt-4">
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Опыт работы более 5 лет</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Полный комплект страховки и сертификация</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Работаем без лесов — быстрее и дешевле</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Гарантия на все виды работ</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i> Выезд по Москве и области</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4 text-center">
+                        <div class="col-6">
+                            <div class="advantage-icon"><i class="fas fa-shield-alt"></i></div>
+                            <h5>Безопасность</h5>
+                            <p>Все работы по стандартам IRATA и российским нормам</p>
+                        </div>
+                        <div class="col-6">
+                            <div class="advantage-icon"><i class="fas fa-clock"></i></div>
+                            <h5>Скорость</h5>
+                            <p>Минимум подготовки площадки, быстрый старт</p>
+                        </div>
+                        <div class="col-6">
+                            <div class="advantage-icon"><i class="fas fa-ruble-sign"></i></div>
+                            <h5>Выгода</h5>
+                            <p>Дешевле автовышек и строительных лесов</p>
+                        </div>
+                        <div class="col-6">
+                            <div class="advantage-icon"><i class="fas fa-handshake"></i></div>
+                            <h5>Гарантия</h5>
+                            <p>Официальный договор и гарантия на результат</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Примеры работ</h2>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-3"><img src="images/hero.jpg" class="gallery-img" alt="Работа 1"></div>
+                <div class="col-md-6 col-lg-3"><img src="images/painting.jpg" class="gallery-img" alt="Работа 2"></div>
+                <div class="col-md-6 col-lg-3"><img src="images/snow.jpg" class="gallery-img" alt="Работа 3"></div>
+                <div class="col-md-6 col-lg-3"><img src="images/banner.jpg" class="gallery-img" alt="Работа 4"></div>
+            </div>
+            <p class="text-center mt-4 text-muted">Фотографии с реальных объектов. Хотите увидеть больше? Свяжитесь с нами!</p>
+        </div>
+    </section>
+
+    <!-- Order Choice -->
+    <section id="order" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Как заказать</h2>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-5">
+                    <div class="card h-100 shadow-sm border-0" style="border-top: 5px solid var(--secondary) !important;">
+                        <div class="card-body text-center p-4">
+                            <div class="advantage-icon"><i class="fas fa-calculator"></i></div>
+                            <h4>Расчёт на сайте</h4>
+                            <p class="text-muted">Опишите задачу — рассчитаем ориентировочную стоимость онлайн и перезвоним для уточнения.</p>
+                            <button class="btn btn-primary mt-3" onclick="document.getElementById('order-form').style.display='block'; document.getElementById('order-type').value='online';">Рассчитать онлайн</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="card h-100 shadow-sm border-0" style="border-top: 5px solid #0d6efd !important;">
+                        <div class="card-body text-center p-4">
+                            <div class="advantage-icon" style="color:#0d6efd"><i class="fas fa-user-hard-hat"></i></div>
+                            <h4>Вызов специалиста на объект</h4>
+                            <p class="text-muted">Специалист приедет на объект, осмотрит и точно рассчитает стоимость. Выезд — от 1500 ₽ (вычитается из стоимости работ при заказе).</p>
+                            <button class="btn btn-primary mt-3" style="background:#0d6efd" onclick="document.getElementById('order-form').style.display='block'; document.getElementById('order-type').value='visit';">Вызвать специалиста</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Form (hidden by default) -->
+            <div id="order-form" class="mt-5 contact-form shadow-sm" style="display:none; max-width:700px; margin:0 auto;">
+                <h4 class="mb-4">Оформить заявку</h4>
+                <form action="mailto:info@lico-goroda.ru" method="post" enctype="text/plain">
+                    <input type="hidden" id="order-type" name="Тип заявки" value="online">
+                    <div class="mb-3">
+                        <input type="text" class="form-control" name="Имя" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="tel" class="form-control" name="Телефон" placeholder="Телефон" required>
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" name="Адрес" placeholder="Адрес объекта (для выезда обязательно)">
+                    </div>
+                    <div class="mb-3">
+                        <select class="form-select" name="Услуга">
+                            <option>Мойка окон и фасадов</option>
+                            <option>Ремонт и покраска фасадов</option>
+                            <option>Герметизация швов</option>
+                            <option>Уборка снега и льда</option>
+                            <option>Монтаж рекламы</option>
+                            <option>Другое</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <textarea class="form-control" name="Описание" rows="3" placeholder="Опишите задачу (высота, площадь, особенности...)"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Отправить заявку</button>
+                </form>
+                <small class="text-muted d-block mt-2">При вызове специалиста стоимость выезда (от 1500 ₽) вычитается из итоговой сметы, если вы закажете работы.</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title text-center mb-5">Контакты и заявка</h2>
+            <div class="row">
+                <div class="col-lg-5 mb-4">
+                    <h4>Свяжитесь с нами</h4>
+                    <p><i class="fas fa-phone me-2 text-primary"></i> <strong>+7 (495) 123-45-67</strong></p>
+                    <p><i class="fas fa-envelope me-2 text-primary"></i> info@lico-goroda.ru</p>
+                    <p><i class="fas fa-map-marker-alt me-2 text-primary"></i> Москва и Московская область</p>
+                    <p><i class="fas fa-clock me-2 text-primary"></i> Ежедневно с 8:00 до 22:00</p>
+                    <p class="mt-4">Звоните или оставляйте заявку — перезвоним в течение 15 минут и бесплатно рассчитаем стоимость работ.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="contact-form shadow-sm">
+                        <h4 class="mb-4">Оставить заявку</h4>
+                        <form action="mailto:info@lico-goroda.ru" method="post" enctype="text/plain">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" name="Имя" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="mb-3">
+                                <input type="tel" class="form-control" name="Телефон" placeholder="Телефон" required>
+                            </div>
+                            <div class="mb-3">
+                                <select class="form-select" name="Услуга">
+                                    <option>Мойка окон и фасадов</option>
+                                    <option>Ремонт и покраска фасадов</option>
+                                    <option>Герметизация швов</option>
+                                    <option>Уборка снега и льда</option>
+                                    <option>Монтаж рекламы</option>
+                                    <option>Другое</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" name="Сообщение" rows="4" placeholder="Опишите задачу (адрес, высота, объём...)"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Отправить заявку</button>
+                        </form>
+                        <small class="text-muted d-block mt-2">Форма открывает почтовый клиент. Для онлайн-заявок можно подключить позже.</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2026 Лицо Города. Промышленный альпинизм в Москве.</p>
+            <p class="mb-0 small">Сайт создан для демонстрации. Для реального запуска замените контакты и подключите хостинг.</p>
+        </div>
+    </footer>
+
+    <!-- Chat Widget -->
+    <div id="chat-button" onclick="toggleChat()">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+    <div id="chat-window">
+        <div class="chat-header">
+            <div>
+                <strong>Оператор</strong><br>
+                <small>Онлайн</small>
+            </div>
+            <button class="btn btn-sm btn-light" onclick="toggleChat()">✕</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="msg operator">Здравствуйте! Я оператор «Лицо Города». Чем могу помочь? Могу рассчитать стоимость мойки фасада, ремонта или уборки снега.</div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chat-input" placeholder="Напишите сообщение..." onkeypress="if(event.key==='Enter')sendMessage()">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleChat() {
+            document.getElementById('chat-window').classList.toggle('open');
+        }
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const messages = document.getElementById('chat-messages');
+            messages.innerHTML += `<div class="msg user">${text}</div>`;
+            input.value = '';
+            messages.scrollTop = messages.scrollHeight;
+            // Demo reply
+            setTimeout(() => {
+                const replies = [
+                    "Спасибо за сообщение! Оставьте, пожалуйста, телефон — менеджер перезвонит в течение 10 минут.",
+                    "Какой объём работ? Можете назвать высоту здания и площадь?",
+                    "Работаем по Москве и области. Когда удобно выехать на осмотр?",
+                    "Стоимость зависит от высоты и сложности. Пришлите адрес или фото — рассчитаем бесплатно."
+                ];
+                const reply = replies[Math.floor(Math.random() * replies.length)];
+                messages.innerHTML += `<div class="msg operator">${reply}</div>`;
+                messages.scrollTop = messages.scrollHeight;
+            }, 800);
+        }
+        // Auto-open after 3 seconds for demo
+        setTimeout(() => {
+            if (!document.getElementById('chat-window').classList.contains('open')) {
+                toggleChat();
+            }
+        }, 3000);
+    </script>
+</body>
+</html>
